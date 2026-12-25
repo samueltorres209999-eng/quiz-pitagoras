@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧱 Una aventura en Roblox: El rescate de la caja</title>
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #1b2230 0%, #232c3d 50%, #1a2433 100%);
+      min-height: 100vh;
+    }
+    .roblox-card {
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+    }
+    .roblox-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .roblox-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    .stud-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+    }
+  </style>
+</head>
+<body class="text-slate-100 stud-pattern flex flex-col items-center justify-center p-4 sm:p-6">
+
+  <!-- Contenedor principal -->
+  <main class="w-full max-w-2xl mx-auto">
+    <!-- 1. Encabezado superior -->
+    <header class="flex items-center justify-between mb-4 px-1">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 border-2 border-blue-400/50 flex items-center justify-center font-black text-white text-lg shadow-md">
+          R
+        </div>
+        <div class="leading-tight">
+          <p class="text-xs sm:text-sm font-black uppercase tracking-wider text-white">MISIÓN MATEMÁTICA</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 bg-slate-900/90 border border-slate-700 rounded-full px-3.5 py-1.5 text-xs font-semibold text-emerald-400 shadow">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        En partida
+      </div>
+    </header>
+
+    <!-- Tarjeta principal -->
+    <div class="bg-white text-slate-800 rounded-3xl roblox-card border-4 border-slate-700/80 overflow-hidden">
+
+      <!-- =========================================
+           2. PANTALLA DE BIENVENIDA
+           ========================================= -->
+      <section id="welcomeScreen" class="p-6 sm:p-8 animate-fade-in">
+        <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 border border-blue-200 rounded-full px-3 py-1 text-xs font-bold mb-4">
+          🎮 Historia del reto
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight mb-4">
+          🧱 Una aventura en Roblox: El rescate de la caja
+        </h1>
+
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+          Noob y su amigo Builderman estaban construyendo una torre en su juego favorito de Roblox. De repente, a Noob se le cayó su caja de herramientas en un borde alto de la pared. Encontró una escalera larga de 13 metros y apoyó la parte de abajo a 5 metros de la pared. ¿Hasta qué altura de la pared llegará su escalera?
+        </p>
+
+        <!-- Imagen exacta de bienvenida -->
+        <div class="mb-6">
+          <img src="https://i.postimg.cc/rw3YY8pH/rx-1.webp" alt="Noob y Builderman con la escalera de 13 m en la torre de Roblox" class="w-full max-w-full h-auto object-contain rounded-2xl border-2 border-slate-700 shadow-md">
+        </div>
+
+        <!-- Dos botones apilados en vertical a ancho completo -->
+        <div class="flex flex-col w-full gap-3">
+          <button id="startBtn" type="button"
+            class="roblox-btn w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg py-4 px-6 rounded-2xl border-b-4 border-emerald-700 shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+            ¡Empezar el reto! →
+          </button>
+
+          <button id="scaredBtn" type="button"
+            class="roblox-btn w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black text-base sm:text-lg py-4 px-6 rounded-2xl border-b-4 border-amber-600 shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+            No, tengo miedo 😨
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================
+           MODAL MOTIVADOR ("No, tengo miedo 😨")
+           ========================================= -->
+      <div id="scaredModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-md bg-white text-slate-800 rounded-3xl border-4 border-amber-400 p-6 sm:p-7 shadow-2xl animate-fade-in">
+          <button id="closeModalBtn" type="button" aria-label="Cerrar mensaje"
+            class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 font-black text-lg flex items-center justify-center transition-colors cursor-pointer">
+            ✕
+          </button>
+
+          <div class="text-center">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-4xl">
+              🧱
+            </div>
+            <h3 class="text-2xl font-black text-slate-900 mb-3">
+              ¡Ánimo, tú puedes!
+            </h3>
+            <p class="text-slate-600 text-base leading-relaxed mb-6">
+              ¡No pasa nada! Noob también tenía miedo de la torre. Tienes intentos infinitos y pistas paso a paso. ¡Tú puedes!
+            </p>
+            <button id="readyStartBtn" type="button"
+              class="roblox-btn w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base sm:text-lg py-3.5 px-6 rounded-2xl border-b-4 border-emerald-700 shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+              ¡Ok, ya estoy listo! Empezar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================
+           3. FLUJO DE 4 PREGUNTAS
+           ========================================= -->
+      <section id="quizScreen" class="hidden p-6 sm:p-8">
+        <!-- Contador y puntaje -->
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-500 mb-2">
+          <span id="questionCounter" class="text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-3 py-1">
+            Pregunta 1 de 4
+          </span>
+          <span id="scoreCounter" class="text-slate-600">
+            Puntos: 0
+          </span>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden mb-6">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+
+        <!-- Etiqueta de la pregunta -->
+        <div id="questionTag" class="inline-flex items-center bg-slate-100 text-slate-700 border border-slate-200 rounded-full px-3 py-1 text-xs font-bold mb-3">
+          Pregunta 1 · Herramienta principal
+        </div>
+
+        <!-- Imagen opcional por pregunta (se muestra en Pregunta 1) -->
+        <div id="questionImageContainer" class="hidden mb-4"></div>
+
+        <!-- Enunciado -->
+        <h2 id="questionTitle" class="text-xl sm:text-2xl font-black text-slate-900 mb-5 leading-snug">
+          Pregunta aquí
+        </h2>
+
+        <!-- Opciones -->
+        <div id="optionsContainer" class="space-y-3 mb-5"></div>
+
+        <!-- Retroalimentación inmediata -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 mb-5 border-2 animate-fade-in">
+          <p id="feedbackTitle" class="font-black text-base mb-1"></p>
+          <p id="feedbackText" class="text-sm leading-relaxed"></p>
+        </div>
+
+        <!-- Botón Siguiente -->
+        <button id="nextBtn" type="button"
+          class="hidden roblox-btn w-full bg-blue-600 hover:bg-blue-700 text-white font-black text-base sm:text-lg py-3.5 px-6 rounded-2xl border-b-4 border-blue-800 shadow-md cursor-pointer">
+          Siguiente pregunta →
+        </button>
+      </section>
+
+      <!-- =========================================
+           4. PANTALLA FINAL DE RESULTADOS
+           ========================================= -->
+      <section id="resultScreen" class="hidden p-6 sm:p-8 animate-fade-in">
+        <div class="text-center mb-6">
+          <div id="resultIcon" class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-emerald-100 border-2 border-emerald-300 flex items-center justify-center text-4xl">
+            🏆
+          </div>
+          <h2 id="resultHeading" class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+            ¡Misión completada!
+          </h2>
+          <p id="resultSubtext" class="text-slate-600 font-medium text-base">
+            Noob recuperó su caja de herramientas.
+          </p>
+
+          <div class="inline-flex items-center gap-2 bg-slate-900 text-white font-black text-xl px-6 py-2.5 rounded-2xl mt-4 shadow-md">
+            <span>Puntaje:</span>
+            <span id="finalScoreText" class="text-emerald-400">4 / 4</span>
+          </div>
+        </div>
+
+        <!-- Solución paso a paso -->
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 sm:p-5 mb-6">
+          <h3 class="font-black text-blue-900 text-base mb-2 flex items-center gap-2">
+            <span>📐</span> Solución paso a paso
+          </h3>
+          <div class="space-y-1.5 text-sm sm:text-base text-slate-700 font-semibold">
+            <p>altura² + 5² = 13²</p>
+            <p class="text-blue-800 font-black">altura = √(13² − 5²) = √(169 − 25) = √144 = 12 m</p>
+          </div>
+        </div>
+
+        <!-- Resumen de las 4 preguntas -->
+        <div class="mb-6">
+          <h3 class="font-black text-slate-900 text-base mb-3">Resumen de tus respuestas</h3>
+          <div id="summaryList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Botón Reintentar el reto -->
+        <button id="retryBtn" type="button"
+          class="roblox-btn w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg py-4 px-6 rounded-2xl border-b-4 border-emerald-700 shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+          Reintentar el reto
+        </button>
+      </section>
+    </div>
+
+    <footer class="text-center mt-4 text-xs text-slate-400">
+      Hecho para practicar el Teorema de Pitágoras de forma divertida.
+    </footer>
+  </main>
+
+  <script>
+    // Banco exacto de las 4 preguntas en orden
+    const questions = [
+      {
+        tag: "Pregunta 1 · Herramienta principal",
+        question: "¿Qué herramienta conviene usar aquí?",
+        image: "https://i.postimg.cc/cL255sJk/rx2.webp",
+        imageAlt: "Pregunta 1 - Teorema de Pitágoras en Roblox",
+        options: [
+          { label: "A", text: "Razones trigonométricas (seno, coseno, tangente)" },
+          { label: "B", text: "Teorema de Pitágoras" },
+          { label: "C", text: "Área de un rectángulo" },
+          { label: "D", text: "Regla de tres simple" }
+        ],
+        correct: "B",
+        explanation: "Como conocemos dos lados del triángulo rectángulo (13 m y 5 m) y buscamos el tercero, usamos directamente el Teorema de Pitágoras."
+      },
+      {
+        tag: "Pregunta 2 · Identificación de lados",
+        question: "¿Cómo se clasifican los lados del triángulo rectángulo que se forma?",
+        image: "https://i.postimg.cc/cL255sJk/rx2.webp",
+        imageAlt: "Pregunta 2 - Identificación de lados en Roblox",
+        options: [
+          { label: "A", text: "Hipotenusa: 5 m; Cateto conocido: 13 m; Incógnita: altura" },
+          { label: "B", text: "Hipotenusa: altura; Catetos: 13 m y 5 m" },
+          { label: "C", text: "Hipotenusa: 13 m; Cateto conocido: 5 m; Incógnita: altura" },
+          { label: "D", text: "Los tres lados son hipotenusas" }
+        ],
+        correct: "C",
+        explanation: "La escalera inclinada (13 m) está frente al ángulo recto, por eso es la hipotenusa. El suelo (5 m) y la pared (altura) son los catetos."
+      },
+      {
+        tag: "Pregunta 3 · Fórmula despejada",
+        question: "¿Qué fórmula despejada debemos usar para calcular la altura de la escalera sobre la pared?",
+        image: "https://i.postimg.cc/cL255sJk/rx2.webp",
+        imageAlt: "Pregunta 3 - Fórmula despejada en Roblox",
+        options: [
+          { label: "A", text: "altura = √(13² + 5²)" },
+          { label: "B", text: "altura = √(13² − 5²)" },
+          { label: "C", text: "altura = √(5² − 13²)" },
+          { label: "D", text: "altura = √(13 + 5)" }
+        ],
+        correct: "B",
+        explanation: "Como partimos de altura² + 5² = 13², al pasar 5² restando y sacar raíz cuadrada queda altura = √(13² − 5²)."
+      },
+      {
+        tag: "Pregunta 4 · Cálculo final",
+        question: "Al resolver la fórmula, ¿qué altura alcanza la escalera sobre la pared?",
+        options: [
+          { label: "A", text: "8 metros" },
+          { label: "B", text: "12 metros" },
+          { label: "C", text: "144 metros" },
+          { label: "D", text: "18 metros" }
+        ],
+        correct: "B",
+        explanation: "√(169 − 25) = √144 = 12 metros."
+      }
+    ];
+
+    // Estado del quiz
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let userAnswers = [];
+
+    // Referencias del DOM
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const startBtn = document.getElementById("startBtn");
+    const scaredBtn = document.getElementById("scaredBtn");
+    const scaredModal = document.getElementById("scaredModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const readyStartBtn = document.getElementById("readyStartBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const retryBtn = document.getElementById("retryBtn");
+    const questionCounter = document.getElementById("questionCounter");
+    const scoreCounter = document.getElementById("scoreCounter");
+    const progressBar = document.getElementById("progressBar");
+    const questionTag = document.getElementById("questionTag");
+    const questionImageContainer = document.getElementById("questionImageContainer");
+    const questionTitle = document.getElementById("questionTitle");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackText = document.getElementById("feedbackText");
+    const finalScoreText = document.getElementById("finalScoreText");
+    const resultHeading = document.getElementById("resultHeading");
+    const resultSubtext = document.getElementById("resultSubtext");
+    const resultIcon = document.getElementById("resultIcon");
+    const summaryList = document.getElementById("summaryList");
+
+    // Iniciar o reiniciar el quiz
+    function startQuiz() {
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+      scaredModal.classList.add("hidden");
+      welcomeScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    // Mostrar / ocultar modal motivador
+    function openScaredModal() {
+      scaredModal.classList.remove("hidden");
+    }
+    function closeScaredModal() {
+      scaredModal.classList.add("hidden");
+    }
+
+    // Renderizar pregunta actual
+    function renderQuestion() {
+      answered = false;
+      const q = questions[currentIndex];
+      const total = questions.length;
+
+      questionCounter.textContent = `Pregunta ${currentIndex + 1} de ${total}`;
+      scoreCounter.textContent = `Puntos: ${score}`;
+      progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+      questionTag.textContent = q.tag;
+      questionTitle.textContent = q.question;
+
+      // Mostrar imagen solo si la pregunta la incluye
+      if (q.image) {
+        questionImageContainer.innerHTML = `<img src="${q.image}" alt="${q.imageAlt || ''}" class="w-full max-w-full h-auto object-contain rounded-2xl border-2 border-slate-700 shadow-md mb-4">`;
+        questionImageContainer.classList.remove("hidden");
+      } else {
+        questionImageContainer.innerHTML = "";
+        questionImageContainer.classList.add("hidden");
+      }
+
+      feedbackBox.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = currentIndex === total - 1 ? "Ver resultados →" : "Siguiente pregunta →";
+
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.label = opt.label;
+        btn.className = "option-card w-full text-left flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/50 text-slate-800 font-medium cursor-pointer";
+        btn.innerHTML = `
+          <span class="shrink-0 w-8 h-8 rounded-xl bg-slate-100 border border-slate-300 text-slate-700 font-black flex items-center justify-center text-sm">
+            ${opt.label}
+          </span>
+          <span class="text-sm sm:text-base leading-snug pt-0.5">${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => selectOption(opt.label));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    // Procesar selección de respuesta
+    function selectOption(chosenLabel) {
+      if (answered) return;
+      answered = true;
+
+      const q = questions[currentIndex];
+      const isCorrect = chosenLabel === q.correct;
+      if (isCorrect) score++;
+
+      const chosenOpt = q.options.find((o) => o.label === chosenLabel);
+      const correctOpt = q.options.find((o) => o.label === q.correct);
+
+      userAnswers.push({
+        tag: q.tag,
+        question: q.question,
+        chosenLabel: chosenOpt.label,
+        chosenText: chosenOpt.text,
+        correctLabel: correctOpt.label,
+        correctText: correctOpt.text,
+        isCorrect
+      });
+
+      scoreCounter.textContent = `Puntos: ${score}`;
+
+      // Actualizar estilos de botones
+      const buttons = optionsContainer.querySelectorAll("button");
+      buttons.forEach((btn) => {
+        const label = btn.dataset.label;
+        btn.disabled = true;
+        btn.classList.remove("hover:border-blue-400", "hover:bg-blue-50/50", "cursor-pointer");
+        const badge = btn.querySelector("span");
+
+        if (label === q.correct) {
+          btn.classList.remove("border-slate-200", "bg-white");
+          btn.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-950");
+          badge.classList.remove("bg-slate-100", "border-slate-300", "text-slate-700");
+          badge.classList.add("bg-emerald-500", "border-emerald-600", "text-white");
+        } else if (label === chosenLabel && !isCorrect) {
+          btn.classList.remove("border-slate-200", "bg-white");
+          btn.classList.add("border-rose-400", "bg-rose-50", "text-rose-950");
+          badge.classList.remove("bg-slate-100", "border-slate-300", "text-slate-700");
+          badge.classList.add("bg-rose-500", "border-rose-600", "text-white");
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      });
+
+      // Mostrar retroalimentación inmediata
+      feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "text-emerald-900", "bg-rose-50", "border-rose-300", "text-rose-900");
+      if (isCorrect) {
+        feedbackBox.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+        feedbackTitle.textContent = "✅ ¡Correcto! ¡Muy bien hecho!";
+      } else {
+        feedbackBox.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+        feedbackTitle.textContent = `❌ Casi, la respuesta correcta era la ${q.correct}`;
+      }
+      feedbackText.textContent = q.explanation;
+
+      nextBtn.classList.remove("hidden");
+    }
+
+    // Avanzar
+    function handleNext() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // Mostrar resultados finales
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const total = questions.length;
+      finalScoreText.textContent = `${score} / ${total}`;
+
+      if (score === total) {
+        resultIcon.textContent = "🏆";
+        resultHeading.textContent = "¡Misión completada!";
+        resultSubtext.textContent = "¡Noob recuperó su caja de herramientas con puntaje perfecto!";
+      } else if (score >= 2) {
+        resultIcon.textContent = "⭐";
+        resultHeading.textContent = "¡Buen trabajo en equipo!";
+        resultSubtext.textContent = "Noob recuperó su caja de herramientas. Revisa el resumen para lograr el 4 / 4.";
+      } else {
+        resultIcon.textContent = "🧱";
+        resultHeading.textContent = "¡Buen intento!";
+        resultSubtext.textContent = "No pasa nada, en Roblox siempre puedes volver a intentarlo.";
+      }
+
+      summaryList.innerHTML = "";
+      userAnswers.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = `p-3.5 rounded-2xl border-2 text-sm ${
+          item.isCorrect
+            ? "bg-emerald-50 border-emerald-200 text-emerald-950"
+            : "bg-rose-50 border-rose-200 text-rose-950"
+        }`;
+        div.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-1">
+            <p class="font-bold">${idx + 1}. ${item.question}</p>
+            <span class="shrink-0 font-black">${item.isCorrect ? "✅" : "❌"}</span>
+          </div>
+          <p class="text-xs sm:text-sm">
+            Tu respuesta: <strong>${item.chosenLabel})</strong> ${item.chosenText}
+          </p>
+          ${!item.isCorrect ? `<p class="text-xs sm:text-sm mt-1 text-emerald-800">Correcta: <strong>${item.correctLabel})</strong> ${item.correctText}</p>` : ""}
+        `;
+        summaryList.appendChild(div);
+      });
+    }
+
+    // Eventos
+    startBtn.addEventListener("click", startQuiz);
+    scaredBtn.addEventListener("click", openScaredModal);
+    closeModalBtn.addEventListener("click", closeScaredModal);
+    readyStartBtn.addEventListener("click", startQuiz);
+    scaredModal.addEventListener("click", (e) => {
+      if (e.target === scaredModal) closeScaredModal();
+    });
+    nextBtn.addEventListener("click", handleNext);
+    retryBtn.addEventListener("click", startQuiz);
+  </script>
+</body>
+</html>
